@@ -2,7 +2,7 @@
 
 **Release Date:** 12/2/2026
 
-_Customer syncing to MailChimp is now paced after each update, and the connector stops adding new customers before your account goes over its MailChimp plan's contact limit. You can limit orders to chosen stores, archived contacts are detected automatically, and we fixed many opt-in and sync problems._
+Customer syncing to MailChimp is now paced after each update, and the connector stops adding new customers before your account goes over its MailChimp plan's contact limit. You can limit orders to chosen stores, archived contacts are detected automatically, and we fixed many opt-in and sync problems.
 
 ## Action Required After This Update and All Future Updates
 
@@ -10,11 +10,14 @@ Starting with this release, the MailChimp connector slows down customer syncing 
 
 Throttling gives you a chance to confirm that customers are coming through correctly after an update before the rest of your customer list follows. If something looks wrong, only a small share of your customers will have been sent.
 
-## Throttling stays on until you turn it off, so after each update you must do the below:
+We recommend pausing your MailChimp campaigns until you have reviewed your synced contacts and turned throttling off.
 
-1. Wait for the first batch of customers to reach MailChimp. A Message Center alert tells you throttling is on, and a daily reminder shows how many customers are still waiting.
-2. In MailChimp, look over a few of the recently synced contacts. Check that their names, email addresses, phone numbers and subscribe status match what you have in Counterpoint.
-3. If everything looks right, choose Connectors > MailChimp > Disable MailChimp Throttle in Counterpoint. The rest of your customers start syncing right away, with no restart needed.
+Throttling stays on until you turn it off, so after each update you must do the below:
+
+1. Confirm your contact limit is set. In Counterpoint, go to **Connectors > MailChimp > MailChimp Configuration** and check that "MailChimp plan contact limit" matches your MailChimp plan. If it is blank, no customers are sent to MailChimp at all. If it is blank or does not match your plan, contact RapidPOS support.
+2. Wait for the first batch of customers to reach MailChimp. A Message Center alert tells you throttling is on, and a daily reminder shows how many customers are still waiting.
+3. In MailChimp, look over a few of the recently synced contacts. Check that their names, email addresses, phone numbers and subscribe status match what you have in Counterpoint.
+4. If everything looks right, choose **Connectors > MailChimp > Disable MailChimp Throttle** in Counterpoint. The rest of your customers start syncing right away, with no restart needed.
 
 If something does not look right, leave throttling on and contact RapidPOS support.
 
@@ -25,7 +28,7 @@ If something does not look right, leave throttling on and contact RapidPOS suppo
 After an update, the connector now sends customers to MailChimp at a reduced daily pace until you turn throttling off. See Action Required above for the steps.
 
 - The connector turns throttling on for every account the first time this update runs, and again after every later update.
-- You can change the daily percentage in "Customer throttle (% of plan contact limit per day)". Customers over the daily limit wait until the next day.
+- The daily percentage can be changed in "Customer throttle (% of plan contact limit per day)". Customers over the daily limit wait until the next day.
 - Turning throttling off takes effect right away with no restart.
 - The Configuration screen shows whether throttling is on and the daily percentage, for viewing only.
 
@@ -43,7 +46,7 @@ Every MailChimp plan comes with a contact allowance, for example 2,500 contacts,
 
 ### Send orders only for the stores you choose
 
-_Applies only if your connector is set to send sales to MailChimp._
+*Applies only if your connector is set to send sales to MailChimp.*
 
 A new setting lets you choose which Counterpoint stores send their orders to MailChimp. Use it to avoid sending orders twice when some of them already reach MailChimp another way, such as from Shopify.
 
@@ -89,7 +92,7 @@ When you set up a new MailChimp account, the connector enrolls customers who alr
 
 ### Orders wait for their items instead of raising errors
 
-_Applies only if your connector is set to send sales to MailChimp._
+*Applies only if your connector is set to send sales to MailChimp.*
 
 MailChimp only accepts an order when every item on it already exists in your MailChimp store. Before this update, an order that included an item the connector had not sent to MailChimp yet was rejected and logged as an error.
 
@@ -113,13 +116,13 @@ Accounts without their own setting now convert MailChimp's email status into the
 
 ### Items, tickets and order totals are picked up when the drawer is posted
 
-_Applies only if your connector is set to send sales to MailChimp._
+*Applies only if your connector is set to send sales to MailChimp.*
 
 The connector now registers items and tickets sold to MailChimp customers, along with each customer's running order totals, when the drawer is posted instead of as each ticket is committed.
 
 ### Items are skipped when sending sales is turned off
 
-_Applies only if your connector is set to send sales to MailChimp._
+*Applies only if your connector is set to send sales to MailChimp.*
 
 When sending sales is turned off, the connector no longer sends items to MailChimp either, and it writes nothing about items or sales to the log. Items pick up where they left off when you turn sales back on.
 
@@ -153,7 +156,7 @@ The connector no longer sends a new text subscription for customers MailChimp al
 
 ### Item numbers containing a slash now sync
 
-_Applies only if your connector is set to send sales to MailChimp._
+*Applies only if your connector is set to send sales to MailChimp.*
 
 Items with a slash in the item number, such as AB/100, could not be updated in MailChimp, and their orders could not be matched to them.
 
@@ -162,7 +165,7 @@ Items with a slash in the item number, such as AB/100, could not be updated in M
 
 ### Items MailChimp says already exist are no longer retried every cycle
 
-_Applies only if your connector is set to send sales to MailChimp._
+*Applies only if your connector is set to send sales to MailChimp.*
 
 An item that MailChimp reported as already existing, even though the connector could not find it, failed the same way on every cycle.
 
@@ -193,7 +196,7 @@ The last sync date on the MailChimp setup now saves after a download and only mo
 
 ### Orders already sent are not queued to send again
 
-_Applies only if your connector is set to send sales to MailChimp._
+*Applies only if your connector is set to send sales to MailChimp.*
 
 A ticket posted from an order that MailChimp had already received is no longer registered a second time, which would have sent that order twice.
 
