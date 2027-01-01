@@ -4,6 +4,21 @@
 
 _This release makes addresses, tags, opt-ins and orders reach Mailchimp more reliably, and cuts down on repeated sync errors._
 
+# Action Required: Turn Off Throttling After Every Mailchimp Connector Update
+
+**You will need to complete these steps after this update and after each future Mailchimp Connector update.** Every update turns customer throttling back on, even if you turned it off after the last one, and it stays on until you turn it off.
+
+While throttling is on, the connector sends only a small batch of customers to Mailchimp each day (by default, 3.33% of your plan's contact limit). Items, orders and downloads from Mailchimp are not affected.
+
+We recommend pausing your Mailchimp campaigns until you have finished these steps:
+
+1. In Counterpoint, go to **Connectors > MailChimp > MailChimp Configuration** and check that **MailChimp plan contact limit** matches your Mailchimp plan. If it is blank, no customers are sent to Mailchimp at all. If it is blank or wrong, contact RapidPOS support.
+2. Wait for the first batch of customers to reach Mailchimp. A Message Center alert tells you throttling is on, and a daily reminder shows how many customers are still waiting.
+3. In Mailchimp, open a few recently synced contacts and check that their names, email addresses, phone numbers and subscribe status match Counterpoint.
+4. If everything looks right, choose **Connectors > MailChimp > Disable MailChimp Throttle** in Counterpoint. The rest of your customers start syncing right away, up to your contact limit, with no restart needed.
+
+If something does not look right, leave throttling on and contact RapidPOS support.
+
 ## New Features & Improvements
 
 ### Choose whether a blank address is cleared in Mailchimp
