@@ -1,4 +1,4 @@
-# Rapid POS Mailchimp Connector v3.02.00 Release Notes - COMING SOON
+# Rapid POS Mailchimp Connector v3.02.00 Release Notes
 
 **Release Date:** January 5th 2027
 
